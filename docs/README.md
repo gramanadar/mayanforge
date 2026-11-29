@@ -7,7 +7,7 @@
 1. Read the [Incremental Implementation Blueprint v1.2](governance/MayanForge_Incremental_Implementation_Blueprint_v1_2.html) to understand the M0–M10 sequence and milestone gates.
 2. Consult the [Master Capability Registry v1.2](../registry/MayanForge_Registry_v1_2_download.json) for source-indexed capabilities and proposed milestone mappings. The registry is a **section-level starting inventory**, not a certified complete atomic backlog.
 3. Read the architecture documents relevant to the story: [Layer 1](architecture/layer1/), [Layer 2](architecture/layer2/), and [Layer 3](architecture/layer3/). For Layer 2, start with the [reading guide](architecture/layer2/README.md) and the [source baseline](architecture/source-baseline.yaml). Both are proposed indexes for MF-44, not an approval of the architecture.
-4. Use the [reviewed M0 story specifications v3](governance/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md) alongside the **live Jira issue**. The document contains proposed implementation guidance; the live issue tracks execution and review.
+4. Use the [reviewed M0 story specifications v3](../registry/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md) alongside the **live Jira issue**. The document contains proposed implementation guidance; the live issue tracks execution and review.
 5. Record decisions and supporting evidence in the repository before claiming an acceptance criterion is satisfied.
 
 ## Document map
@@ -18,9 +18,9 @@
 | `architecture/layer2/` | `README.md`, `MayanForge_Layer2_Service_Architecture_v2_3.html`, `MayanForge_Layer2_Service_Architecture_Diagram.html` | Proposed Layer 2 reading guide, service architecture, business authority, approvals, and API design |
 | `architecture/source-baseline.yaml` | Canonical source paths and unresolved version conflicts for MF-44 | Proposed baseline; review status is not approved |
 | `architecture/layer3/` | `MayanForge_Layer3_Architecture_v3_3.html`, `MayanForge_Layer3_Architecture_Diagram.html` | Proposed durable orchestration, agent harness, tools, and verification design |
-| `governance/` | `MayanForge_Incremental_Implementation_Blueprint_v1_2.html`, `MayanForge_Jira_Release_Epic_Story_Task_Visual_Preview_v1_0.html`, `MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md` | Milestone plan, historical Jira planning preview, reviewed M0 specifications |
+| `governance/` | `MayanForge_Incremental_Implementation_Blueprint_v1_2.html`, `MayanForge_Jira_Release_Epic_Story_Task_Visual_Preview_v1_0.html` | Milestone plan and historical Jira planning preview |
 | `decisions/` | ADR index and decision records, to be produced during M0 | Record proposal, rationale, approver, status, and supersession |
-| `../registry/` | `MayanForge_Master_Capability_Registry_v1_2.html`, `MayanForge_Registry_v1_2_download.json` | Capability inventory and traceability inputs |
+| `../registry/` | `MayanForge_Master_Capability_Registry_v1_2.html`, `MayanForge_Registry_v1_2_download.json`, `MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md` | Capability inventory, traceability inputs, and reviewed M0 story specifications |
 | `../contracts/` | Layer 2/Layer 3 schemas and fixtures, to be produced during M0 | Versioned contract definitions and validation inputs |
 | `../scripts/`, `../tests/`, `../reports/` | Validation tooling, tests, and evidence, to be produced | Reproducible acceptance evidence |
 

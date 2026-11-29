@@ -97,4 +97,4 @@ Link and text check run on 2026-11-20 against the files in this checkout. Each r
 | A referenced endpoint is labeled proposed | Sections 12, 13, and 29 are labeled proposed in this guide and in the source | Passed. Section 12 says the catalog is not implemented endpoints. This guide labels sections 12, 13, and 29 as proposed. |
 | A business approval traces to Layer 2 | Approval protocol section 14 | Passed. Section 14 says approval is a business decision in Layer 2. This guide links that section. |
 | Workflow execution traces to Layer 3 | Build section 9 and contract alignment section 25 | Passed. Section 9 says task scheduling belongs to Layer 3. Section 25 assigns workflow execution to Layer 3. This guide links both. |
-| Conflicting versions stay explicit | [Source baseline](../source-baseline.yaml) lists them | Passed. The four listed conflicts still match the checkout. See the baseline for the file checks. |
+| Conflicting versions stay explicit | [Source baseline](../source-baseline.yaml) lists them | Passed. D1, D3, and D4 still match the checkout. D2 is resolved: the docs index points at the registry copy of the M0 story file. |

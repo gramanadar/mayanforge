@@ -79,12 +79,14 @@ discrepancies:
       JSON with status Cataloged and milestone mapping "Proposed — M0 approval
       required".
   - id: D2
-    status: unresolved
-    summary: The documentation index and the story file are in different places.
+    status: resolved
+    summary: The documentation index pointed at a governance path that does not contain the M0 story file.
     sources:
-      - docs/README.md links to docs/governance/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md
+      - docs/README.md links to registry/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md
       - registry/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md
-    observed: The governance path does not exist. The registry path does.
+    observed: >
+      The file is only under registry/. docs/README.md now uses that path.
+      docs/governance/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md does not exist.
   - id: D3
     status: unresolved
     summary: UI v6 is still named inside baselines that also name UI v7.
@@ -130,8 +132,11 @@ acceptance:
     statement: Conflicting versions stay explicit in this file.
     result: Passed
     evidence: >
-      D1-D4 still match the checkout. UI v7, Layer 2 v2.3, Layer 3 v3.3,
-      and blueprint v1.2 are present. The v1.0 registry HTML is absent.
-      The blueprint names both registry versions. The M0 story file is under
-      registry/ and is absent from docs/governance/. docs/decisions/ is empty.
-      Layer 2 and Layer 3 still mention UI v6.
+      D1, D3, and D4 still match the checkout. D2 is resolved: the index now
+      points at registry/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md.
+      UI v7, Layer 2 v2.3, Layer 3 v3.3, and
+      docs/governance/MayanForge_Incremental_Implementation_Blueprint_v1_2.html
+      are in this checkout. The v1.0 registry HTML named by the blueprint is
+      absent. The blueprint names both registry versions. The M0 story file
+      is under registry/ and is absent from docs/governance/.
+      docs/decisions/ is empty. Layer 2 and Layer 3 still mention UI v6.
