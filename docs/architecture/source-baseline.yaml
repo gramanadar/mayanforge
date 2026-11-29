@@ -117,7 +117,7 @@ discrepancies:
       - Blueprint v1.2 milestone tables include "Mapping UI v6 to durable workflows" and "Named agent profiles used by UI v6"
       - Layer 3 v3.3 header says the v3.2/v3.3 reconciliation is with UI v6–v7
       - Layer 3 v3.3 footer says the consolidated proposal is reconciled with UI v7
-      - Layer 3 v3.3 sections 01, 02, 06, and 09 say UI v6
+      - Layer 3 v3.3 sections 01, 02, 06, 09, and 27 say UI v6; section 27 ADR-015 says four UI v6 steps. The checkout UI file is UI v7.
     observed: >
       The conflict is inside Layer 3 v3.3 as well as between that source and
       the UI v7 file. No decision says which UI version those references
@@ -131,13 +131,13 @@ discrepancies:
     observed: Those stories are not part of this change. No ADR was invented.
 
 acceptance_check:
-  checked_on: 2026-11-28
+  checked_on: 2026-11-20
   method: >
-    The AC1–AC5 rows below remain the MF-44-r1 link and text check of
-    2026-11-20. MF-44-r2 adds the Layer 3 index paths and the Layer 3
-    header, footer, and body to discrepancy D3. Those additions were read
-    against the checkout on 2026-11-28. This is not reviewer sign-off.
-    review_status stays proposed.
+    Compared this file and docs/architecture/layer2/README.md with the
+    architecture HTML and the paths named below. This is a link and text
+    check. It is not reviewer sign-off. review_status stays proposed.
+    The AC1–AC5 evidence below is the MF-44-r1 record from that date.
+    MF-44-r2 observations are in mf44_r2_note, not in those rows.
 acceptance:
   - id: AC1
     statement: A new reader can locate the authoritative section for each Layer 2 responsibility.
@@ -166,6 +166,14 @@ acceptance:
       are in this checkout. The v1.0 registry HTML named by the blueprint is
       absent. The blueprint names both registry versions. The M0 story file
       is under registry/ and is absent from docs/governance/.
-      docs/decisions/ is absent. Layer 2 section 01 and Layer 3 sections 01,
-      02, 06, and 09 say UI v6. The Layer 3 header says UI v6–v7 and the
-      footer says UI v7.
+      docs/decisions/ is empty. Layer 2 and Layer 3 still mention UI v6.
+
+mf44_r2_note:
+  checked_on: 2026-11-28
+  revision: MF-44-r2
+  note: >
+    This note is not the 2026-11-20 check. The checkout has no
+    docs/decisions/ directory. Layer 3 sections 01, 02, 06, 09, and 27
+    say UI v6, including section 27 ADR-015 "four UI v6 steps." The UI
+    file in this checkout is UI v7. The Layer 3 header says UI v6–v7
+    and the footer says UI v7. The source was not rewritten to v7.

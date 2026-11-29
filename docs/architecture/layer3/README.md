@@ -15,7 +15,7 @@ Layer 3 v3.3 is a **proposed** durable execution design. The source says it is n
 
 The ticket proposed `architecture/l3/README.md` and `architecture/l3/role-workflow-index.md`. These files are under `docs/architecture/layer3/` because the Layer 3 source already lives in this directory. The ticket paths were not created. That choice is recorded in the source baseline and is not an approval of the layout.
 
-Layer 3 v3.3 names more than one UI version. The header says the v3.2/v3.3 reconciliation is with UI v6–v7. The footer says the proposal is reconciled with UI v7. Sections 01, 02, 06, and 09 say UI v6. The named UI file in this checkout is UI v7. That conflict is discrepancy D3 in the source baseline. This guide does not resolve it.
+Layer 3 v3.3 names more than one UI version. The header says the v3.2/v3.3 reconciliation is with UI v6–v7. The footer says the proposal is reconciled with UI v7. Sections 01, 02, 06, 09, and 27 say UI v6. Section 27, ADR-015, says four UI v6 steps. The UI file in this checkout is UI v7, `mayanforge_UI_v7.html`. The source was not rewritten to v7. That conflict is discrepancy D3 in the source baseline. This guide does not resolve it.
 
 `docs/decisions/` is absent. Layer 3 section 27 lists decisions inside the architecture HTML. Those entries are not the shared MF-48/MF-57 ADR index, and this guide does not assign them new status.
 
@@ -35,7 +35,7 @@ A role family is a Harness profile. It is not a required microservice. The fifte
 
 Use this table first. Every row links the ownership section and a contract section. The topic section is additional.
 
-Source gap: section 04 has no owner row for the Event Router, the Sandbox Manager, or the Watchdog. Those three rows still link section 04 so the missing row is visible, and they link sections 18 and 19 for the contract.
+Source gap: section 04 has no owner row for the Event Router, Execution admission, Stage-specific evaluation, the Sandbox Manager, or the Watchdog. Section 04 gives the quality verdict to the Independent Evaluation Engine, which section 10 keeps separate from stage evaluation. Those five rows still link section 04 so the missing row is visible, and they link sections 18 and 19 for the contract.
 
 | Component | Ownership | Contract |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Link and text check for MF-52-r1. Each mechanical row records that check only. R
 
 | Criterion | Expected | Result |
 | --- | --- | --- |
-| A new reader can find the contract and ownership section for each execution component | Every component row links §04 (`#ownership`) and a contract section (§18 `#contracts` and/or §19 `#api`). The guide records that §04 has no owner row for the Event Router, the Sandbox Manager, or the Watchdog. | Passed for that ownership-and-contract check on 2026-11-28. `python3 scripts/check_mf52_layer3_index.py` exited 0. |
+| A new reader can find the contract and ownership section for each execution component | Every component row links §04 (`#ownership`) and a contract section (§18 `#contracts` and/or §19 `#api`). The guide records that §04 has no owner row for the Event Router, Execution admission, Stage-specific evaluation, the Sandbox Manager, or the Watchdog. | Passed for that ownership-and-contract check on 2026-11-28. `python3 scripts/check_mf52_layer3_index.py` exited 0. |
 | A role family is a Harness profile, not a required microservice | The role index says so for each family, matching section 09 | Passed for the text check on 2026-11-28. The same command exited 0. |
 | A quality claim requires independent evidence | This guide and section 16 say Build output does not certify itself | Passed for the text check on 2026-11-28. The same command exited 0. |
 | A workflow example is marked illustrative until implemented | The role index marks every workflow kind as proposed and unexecuted | Passed for the text check on 2026-11-28. The same command exited 0. |

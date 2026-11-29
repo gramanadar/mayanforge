@@ -11,7 +11,7 @@
 
 This index lists the role profiles and workflow kinds named in Layer 3 v3.3. It does not approve them, and it does not record a MayanForge run. Section 09 says the fifteen logical role profiles are instantiated on demand, not as fifteen permanent services. One shared Harness hosts them. A profile configures task kinds, skills, model policy, tool scope, context limits, sandbox image, evaluation contract, and cost ceiling. A profile does not itself grant credentials.
 
-The names below are the source's labels. Layer 3 v3.3 names more than one UI version. The header says the v3.2/v3.3 reconciliation is with UI v6–v7. The footer says the proposal is reconciled with UI v7. Sections 01, 02, 06, and 09 say UI v6. The named UI file in this checkout is UI v7. That conflict remains discrepancy D3.
+The names below are the source's labels. Layer 3 v3.3 names more than one UI version. The header says the v3.2/v3.3 reconciliation is with UI v6–v7. The footer says the proposal is reconciled with UI v7. Sections 01, 02, 06, 09, and 27 say UI v6. Section 27, ADR-015, says four UI v6 steps. The UI file in this checkout is UI v7, `mayanforge_UI_v7.html`. The source was not rewritten to v7. That conflict remains discrepancy D3.
 
 ## Role families
 
