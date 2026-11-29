@@ -1,0 +1,137 @@
+revision: MF-44-r1
+reviewed_on: 2026-11-19
+review_status: proposed
+owner_role: Layer 2 reviewer
+approver: TBD
+jira: MF-44
+capability_id: MF-L2-0037
+milestone: M0
+adr_index: absent
+adr_index_note: >
+  MF-44 says unresolved decisions must reference the shared MF-48/MF-57 ADR
+  index. docs/decisions/ is empty. No ADR id is assigned here.
+
+documents:
+  - id: ui-v7
+    title: mayanforge UI v7
+    path: docs/architecture/layer1/mayanforge_UI_v7.html
+    present: true
+    status: proposed design reference
+  - id: layer1-diagram
+    title: Layer 1 UI architecture diagram
+    path: docs/architecture/layer1/MayanForge_Layer1_UI_Architecture_Diagram.html
+    present: true
+    status: proposed design reference
+  - id: layer2-v2.3
+    title: MayanForge Layer 2 Service Architecture v2.3
+    path: docs/architecture/layer2/MayanForge_Layer2_Service_Architecture_v2_3.html
+    present: true
+    status: proposed architecture, not a running implementation
+    reading_guide: docs/architecture/layer2/README.md
+  - id: layer2-diagram
+    title: Layer 2 service architecture diagram
+    path: docs/architecture/layer2/MayanForge_Layer2_Service_Architecture_Diagram.html
+    present: true
+    status: proposed design reference
+  - id: layer3-v3.3
+    title: MayanForge Layer 3 Architecture v3.3
+    path: docs/architecture/layer3/MayanForge_Layer3_Architecture_v3_3.html
+    present: true
+    status: proposed architecture, not a running implementation
+  - id: layer3-diagram
+    title: Layer 3 architecture diagram
+    path: docs/architecture/layer3/MayanForge_Layer3_Architecture_Diagram.html
+    present: true
+    status: proposed design reference
+  - id: blueprint-v1.2
+    title: Incremental Implementation Blueprint v1.2
+    path: docs/governance/MayanForge_Incremental_Implementation_Blueprint_v1_2.html
+    present: true
+    status: design proposal, not implementation evidence
+  - id: registry-v1.2
+    title: Master Capability Registry v1.2 JSON
+    path: registry/MayanForge_Registry_v1_2_download.json
+    present: true
+    status: section-level inventory; milestone mappings proposed
+
+chosen_paths:
+  reading_guide: docs/architecture/layer2/README.md
+  this_file: docs/architecture/source-baseline.yaml
+ticket_paths_not_created:
+  - architecture/l2/README.md
+  - architecture/source-baseline.yaml
+path_choice: >
+  The ticket listed those paths as proposals until approved. The files were
+  placed next to the existing architecture sources. This is not approval of
+  either layout.
+
+discrepancies:
+  - id: D1
+    status: unresolved
+    summary: Blueprint names two registry versions.
+    sources:
+      - docs/governance/MayanForge_Incremental_Implementation_Blueprint_v1_2.html opening paragraph links to MayanForge_Master_Capability_Registry_v1_0.html
+      - The same file's v1.2 addendum says MayanForge_Master_Capability_Registry_v1_2.json is the planning baseline
+    observed: >
+      This checkout has registry/MayanForge_Registry_v1_2_download.json and
+      registry/MayanForge_Master_Capability_Registry_v1_2.html. It does not
+      contain a v1.0 registry HTML file. MF-L2-0037 is present in the v1.2
+      JSON with status Cataloged and milestone mapping "Proposed — M0 approval
+      required".
+  - id: D2
+    status: unresolved
+    summary: The documentation index and the story file are in different places.
+    sources:
+      - docs/README.md links to docs/governance/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md
+      - registry/MayanForge_M0_19_Story_Enrichment_Reviewed_v3.md
+    observed: The governance path does not exist. The registry path does.
+  - id: D3
+    status: unresolved
+    summary: UI v6 is still named inside baselines that also name UI v7.
+    sources:
+      - docs/architecture/layer1/mayanforge_UI_v7.html is the named UI baseline
+      - Layer 2 v2.3 section 01 says the document reconciles the UI v6 prototype
+      - Blueprint v1.2 milestone tables include "Mapping UI v6 to durable workflows" and "Named agent profiles used by UI v6"
+    observed: >
+      No decision says whether v7 replaces those v6 references or only the
+      prototype file. This baseline does not rewrite either source.
+  - id: D4
+    status: unresolved
+    summary: There is no ADR index for the open choices in Layer 2 section 26.
+    sources:
+      - docs/decisions/ is empty
+      - MF-44 requires unresolved decisions to reference the MF-48/MF-57 ADR index
+    observed: Those stories are not part of this change. No ADR was invented.
+
+acceptance_check:
+  checked_on: 2026-11-20
+  method: >
+    Compared this file and docs/architecture/layer2/README.md with the
+    architecture HTML and the paths named below. This is a link and text
+    check. It is not reviewer sign-off. review_status stays proposed.
+acceptance:
+  - id: AC1
+    statement: A new reader can locate the authoritative section for each Layer 2 responsibility.
+    result: Passed
+    evidence: Layer 2 v2.3 has sections s1-s31. The reading guide links every one.
+  - id: AC2
+    statement: A referenced endpoint is labeled proposed rather than deployed.
+    result: Passed
+    evidence: Section 12 says the API catalog is not implemented endpoints. The guide labels sections 12, 13, and 29 proposed.
+  - id: AC3
+    statement: A business approval requirement traces to Layer 2.
+    result: Passed
+    evidence: Section 14 says approval is a business decision in Layer 2. The guide links section 14.
+  - id: AC4
+    statement: A workflow-execution concern traces to Layer 3.
+    result: Passed
+    evidence: Section 9 says task scheduling belongs to Layer 3. Section 25 assigns workflow execution to Layer 3. The guide links both.
+  - id: AC5
+    statement: Conflicting versions stay explicit in this file.
+    result: Passed
+    evidence: >
+      D1-D4 still match the checkout. UI v7, Layer 2 v2.3, Layer 3 v3.3,
+      and blueprint v1.2 are present. The v1.0 registry HTML is absent.
+      The blueprint names both registry versions. The M0 story file is under
+      registry/ and is absent from docs/governance/. docs/decisions/ is empty.
+      Layer 2 and Layer 3 still mention UI v6.
