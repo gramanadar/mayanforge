@@ -15,9 +15,9 @@ Layer 3 v3.3 is a **proposed** durable execution design. The source says it is n
 
 The ticket proposed `architecture/l3/README.md` and `architecture/l3/role-workflow-index.md`. These files are under `docs/architecture/layer3/` because the Layer 3 source already lives in this directory. The ticket paths were not created. That choice is recorded in the source baseline and is not an approval of the layout.
 
-The source still says it reconciles UI v6. The named UI file in this checkout is UI v7. That conflict is discrepancy D3 in the source baseline. This guide does not resolve it.
+Layer 3 v3.3 names more than one UI version. The header says the v3.2/v3.3 reconciliation is with UI v6–v7. The footer says the proposal is reconciled with UI v7. Sections 01, 02, 06, and 09 say UI v6. The named UI file in this checkout is UI v7. That conflict is discrepancy D3 in the source baseline. This guide does not resolve it.
 
-`docs/decisions/` is empty. Layer 3 section 27 lists decisions inside the architecture HTML. Those entries are not the shared MF-48/MF-57 ADR index, and this guide does not assign them new status.
+`docs/decisions/` is absent. Layer 3 section 27 lists decisions inside the architecture HTML. Those entries are not the shared MF-48/MF-57 ADR index, and this guide does not assign them new status.
 
 ## Three planes
 
@@ -33,22 +33,24 @@ A role family is a Harness profile. It is not a required microservice. The fifte
 
 ## Find a component
 
-Use this table first. The section in Layer 3 v3.3 is the authority.
+Use this table first. Every row links the ownership section and a contract section. The topic section is additional.
 
-| Component | Contract and ownership section |
-| --- | --- |
-| Event Router / Inbox | [05 · Component map](MayanForge_Layer3_Architecture_v3_3.html#planes), [14 · Event Router](MayanForge_Layer3_Architecture_v3_3.html#events) |
-| Workflow Orchestrator and DAG | [05 · Component map](MayanForge_Layer3_Architecture_v3_3.html#planes), [07 · Orchestrator](MayanForge_Layer3_Architecture_v3_3.html#orchestrator) |
-| Execution admission | [18 · Cross-layer contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts). Layer 2's proposed admission section is [Layer 2 §13](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s13). |
-| Harness Controller | [05 · Component map](MayanForge_Layer3_Architecture_v3_3.html#planes), [08 · Harness lifecycle](MayanForge_Layer3_Architecture_v3_3.html#harness) |
-| Role profiles and skills | [09 · Role profiles](MayanForge_Layer3_Architecture_v3_3.html#roles), [11 · Skill registry](MayanForge_Layer3_Architecture_v3_3.html#skills) |
-| Tool Gateway | [05 · Component map](MayanForge_Layer3_Architecture_v3_3.html#planes), [13 · Tool Gateway](MayanForge_Layer3_Architecture_v3_3.html#tool) |
-| Sandbox Manager | [05 · Component map](MayanForge_Layer3_Architecture_v3_3.html#planes), [08 · Harness lifecycle](MayanForge_Layer3_Architecture_v3_3.html#harness) |
-| Stage-specific evaluation | [10 · Stage evaluation profiles](MayanForge_Layer3_Architecture_v3_3.html#stage-evaluation) |
-| Independent Evaluation and test runners | [05 · Component map](MayanForge_Layer3_Architecture_v3_3.html#planes), [16 · Independent Verification](MayanForge_Layer3_Architecture_v3_3.html#verification) |
-| Evidence / Artifact Service | [05 · Component map](MayanForge_Layer3_Architecture_v3_3.html#planes), [16 · Independent Verification](MayanForge_Layer3_Architecture_v3_3.html#verification) |
-| Progress-Aware Watchdog | [15 · Watchdog](MayanForge_Layer3_Architecture_v3_3.html#watchdog) |
-| Release approval | [17 · Approval and release](MayanForge_Layer3_Architecture_v3_3.html#release). The business approval record stays in [Layer 2 §14](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s14). |
+Source gap: section 04 has no owner row for the Event Router, the Sandbox Manager, or the Watchdog. Those three rows still link section 04 so the missing row is visible, and they link sections 18 and 19 for the contract.
+
+| Component | Ownership | Contract |
+| --- | --- | --- |
+| Event Router / Inbox | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [14 · Event Router](MayanForge_Layer3_Architecture_v3_3.html#events) |
+| Workflow Orchestrator and DAG | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [07 · Orchestrator](MayanForge_Layer3_Architecture_v3_3.html#orchestrator) |
+| Execution admission | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api). Layer 2's proposed admission section is [Layer 2 §13](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s13). |
+| Harness Controller | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [08 · Harness lifecycle](MayanForge_Layer3_Architecture_v3_3.html#harness) |
+| Role profiles and skills | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [09 · Role profiles](MayanForge_Layer3_Architecture_v3_3.html#roles), [11 · Skill registry](MayanForge_Layer3_Architecture_v3_3.html#skills) |
+| Tool Gateway | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [13 · Tool Gateway](MayanForge_Layer3_Architecture_v3_3.html#tool) |
+| Sandbox Manager | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [08 · Harness lifecycle](MayanForge_Layer3_Architecture_v3_3.html#harness) |
+| Stage-specific evaluation | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [10 · Stage evaluation profiles](MayanForge_Layer3_Architecture_v3_3.html#stage-evaluation) |
+| Independent Evaluation and test runners | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [16 · Independent Verification](MayanForge_Layer3_Architecture_v3_3.html#verification) |
+| Evidence / Artifact Service | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [16 · Independent Verification](MayanForge_Layer3_Architecture_v3_3.html#verification) |
+| Progress-Aware Watchdog | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [15 · Watchdog](MayanForge_Layer3_Architecture_v3_3.html#watchdog) |
+| Release approval | [04 · Ownership](MayanForge_Layer3_Architecture_v3_3.html#ownership) | [18 · Contracts](MayanForge_Layer3_Architecture_v3_3.html#contracts), [19 · Interface ownership](MayanForge_Layer3_Architecture_v3_3.html#api), [17 · Approval and release](MayanForge_Layer3_Architecture_v3_3.html#release). The business approval record stays in [Layer 2 §14](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s14). |
 
 Business records, approvals, and admission remain Layer 2 concerns. Workflow progression, tool permission, and independent evidence remain Layer 3 concerns. Read [Layer 2 §05](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s5), [Layer 2 §09](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s9), and [Layer 2 §25](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s25). The public HTTP catalog in [Layer 2 §12](../layer2/MayanForge_Layer2_Service_Architecture_v2_3.html#s12) is a proposed catalog.
 
@@ -68,7 +70,7 @@ Section 08 says artifact validation does not self-certify quality. Section 16 sa
 
 ## Proposed, not executed
 
-Every workflow kind, state name, and worked example is illustrative until an implementation exists. The catalog and the example walkthrough are in the [role and workflow index](role-workflow-index.md) and in [24 · Worked example](MayanForge_Layer3_Architecture_v3_3.html#scenario). Section 18 calls the command and event shapes normative proposals. They are not frozen OpenAPI and they are not evidence of a run.
+Every workflow kind, state name, and worked example is illustrative until an implementation exists. The catalog and the example walkthrough are in the [role and workflow index](role-workflow-index.md) and in [24 · Worked example](MayanForge_Layer3_Architecture_v3_3.html#scenario). [Section 01](MayanForge_Layer3_Architecture_v3_3.html#executive) says “Normative” means a proposed MayanForge design rule. [Section 26](MayanForge_Layer3_Architecture_v3_3.html#roadmap) names OpenAPI/JSON schemas as roadmap slice 0, which is still an exit gate. [Section 18](MayanForge_Layer3_Architecture_v3_3.html#contracts) lists command and event fields. That list is not evidence of a run.
 
 Blueprint v1.2 is a design proposal. Its milestone sequence is [M0–M10](../../governance/MayanForge_Incremental_Implementation_Blueprint_v1_2.html#milestones), its contract freeze is [Contracts](../../governance/MayanForge_Incremental_Implementation_Blueprint_v1_2.html#contracts), and its release gates are [Release gates](../../governance/MayanForge_Incremental_Implementation_Blueprint_v1_2.html#quality). Those gates are not evidence that a gate has been passed.
 
@@ -111,7 +113,7 @@ Link and text check for MF-52-r1. Each mechanical row records that check only. R
 
 | Criterion | Expected | Result |
 | --- | --- | --- |
-| A new reader can find the contract and ownership section for each execution component | The component table links to a section that exists in Layer 3 v3.3 | Passed for the link check on 2026-11-28. `python3 scripts/check_mf52_layer3_index.py` exited 0. |
+| A new reader can find the contract and ownership section for each execution component | Every component row links §04 (`#ownership`) and a contract section (§18 `#contracts` and/or §19 `#api`). The guide records that §04 has no owner row for the Event Router, the Sandbox Manager, or the Watchdog. | Passed for that ownership-and-contract check on 2026-11-28. `python3 scripts/check_mf52_layer3_index.py` exited 0. |
 | A role family is a Harness profile, not a required microservice | The role index says so for each family, matching section 09 | Passed for the text check on 2026-11-28. The same command exited 0. |
 | A quality claim requires independent evidence | This guide and section 16 say Build output does not certify itself | Passed for the text check on 2026-11-28. The same command exited 0. |
 | A workflow example is marked illustrative until implemented | The role index marks every workflow kind as proposed and unexecuted | Passed for the text check on 2026-11-28. The same command exited 0. |
