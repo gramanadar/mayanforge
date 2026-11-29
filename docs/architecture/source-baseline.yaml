@@ -38,6 +38,11 @@ documents:
     path: docs/architecture/layer3/MayanForge_Layer3_Architecture_v3_3.html
     present: true
     status: proposed architecture, not a running implementation
+    reading_guide: docs/architecture/layer3/README.md
+    role_workflow_index: docs/architecture/layer3/role-workflow-index.md
+    index_story: MF-52
+    index_revision: MF-52-r1
+    index_review_status: proposed
   - id: layer3-diagram
     title: Layer 3 architecture diagram
     path: docs/architecture/layer3/MayanForge_Layer3_Architecture_Diagram.html
@@ -64,6 +69,13 @@ path_choice: >
   The ticket listed those paths as proposals until approved. The files were
   placed next to the existing architecture sources. This is not approval of
   either layout.
+mf52_ticket_paths_not_created:
+  - architecture/l3/README.md
+  - architecture/l3/role-workflow-index.md
+mf52_path_choice: >
+  MF-52 listed those paths as proposals until approved. The Layer 3 index
+  files were placed next to the existing Layer 3 source. This is not approval
+  of either layout. The MF-44 revision of this baseline is unchanged.
 
 discrepancies:
   - id: D1
