@@ -175,20 +175,32 @@ def check_section_labels(markdown: str, order: list[str], label: str) -> None:
             )
 
 
-def claim_is_negated(sentence: str, match_start: int) -> bool:
-    before = sentence[:match_start]
+def clauses(sentence: str) -> list[str]:
+    return [part for part in re.split(r"\s*;\s*", sentence) if part]
+
+
+def claim_is_negated(clause: str, match_start: int) -> bool:
+    before = clause[:match_start]
     return re.search(r"\b(not|no|never|without|nothing)\b", before, flags=re.I) is not None
 
 
 def check_executed_claims(text: str, label: str) -> None:
     for sentence in re.split(r"(?<=[.!?])\s+", text):
-        executed = re.search(r"\b(executed|deployed)\b", sentence, flags=re.I)
-        if executed and not claim_is_negated(sentence, executed.start()):
-            fail(f"{label} claims execution or deployment: {sentence.strip()}")
-        ran = re.search(r"\bran\b", sentence, flags=re.I)
-        passed = re.search(r"\bpassed\b", sentence, flags=re.I)
-        if ran and passed and not claim_is_negated(sentence, ran.start()):
-            fail(f"{label} claims a run passed: {sentence.strip()}")
+        for clause in clauses(sentence):
+            executed = re.search(r"\b(executed|deployed)\b", clause, flags=re.I)
+            if executed and not claim_is_negated(clause, executed.start()):
+                fail(f"{label} claims execution or deployment: {clause.strip()}")
+            ran = re.search(r"\bran\b", clause, flags=re.I)
+            passed = re.search(r"\bpassed\b", clause, flags=re.I)
+            workflow = re.search(r"\b[A-Z][A-Z0-9_]{2,}\b", clause)
+            if passed and workflow and not claim_is_negated(clause, passed.start()):
+                fail(f"{label} claims a workflow passed: {clause.strip()}")
+            elif ran and passed and not claim_is_negated(clause, ran.start()):
+                fail(f"{label} claims a run passed: {clause.strip()}")
+            elif re.search(r"\bpassed on\b", clause, flags=re.I) and not (
+                passed and claim_is_negated(clause, passed.start())
+            ):
+                fail(f"{label} claims a dated pass: {clause.strip()}")
 
 
 OWNER_NEEDLE = {
@@ -216,21 +228,30 @@ def missing_owner_rows(ownership_html: str) -> list[str]:
     return [name for name, needle in OWNER_NEEDLE.items() if needle not in text]
 
 
+GAP_LABEL = {
+    "Event Router / Inbox": "Event Router",
+    "Execution admission": "Execution admission",
+    "Stage-specific evaluation": "Stage-specific evaluation",
+    "Sandbox Manager": "Sandbox Manager",
+    "Progress-Aware Watchdog": "Watchdog",
+}
+
+
 def check_component_rows(guide: str, ownership_html: str) -> None:
     section = guide.split("## Find a component", 1)[1].split("## Stage evaluation", 1)[0]
     gap = section.split("Source gap:", 1)[-1].split("\n\n", 1)[0] if "Source gap:" in section else ""
     if "no owner row" not in gap.lower():
         fail("guide does not record the §04 owner-row gap")
     acceptance = guide.split("## Acceptance checks", 1)[-1]
+    ac1 = next(
+        (line for line in acceptance.splitlines() if "each execution component" in line.lower()),
+        "",
+    )
     for name in missing_owner_rows(ownership_html):
-        token = name.split()[0]
-        if token == "Progress-Aware":
-            token = "Watchdog"
-        if token == "Stage-specific":
-            token = "Stage-specific"
-        if token.lower() not in gap.lower():
+        label = GAP_LABEL.get(name, name)
+        if label.lower() not in gap.lower():
             fail(f"source-gap note omits §04 gap {name}")
-        if token.lower() not in acceptance.lower():
+        if label.lower() not in ac1.lower():
             fail(f"AC1 row omits §04 gap {name}")
     rows = [
         line
@@ -283,6 +304,12 @@ def check_baseline_revision() -> None:
         fail("MF-44-r1 AC5 evidence text was rewritten")
     if "mf44_r2_note:" not in text:
         fail("MF-44-r2 observations are not in a separate note")
+    d3 = re.search(r"- id: D3\n(.*)\n  - id: D4\n", text, flags=re.S)
+    d3_text = d3.group(1) if d3 else ""
+    if "01, 02, 06, 09, and 27" not in d3_text or "four UI v6 steps" not in d3_text:
+        fail("baseline D3 sources omit §27 or ADR-015")
+    if "UI v6–v7" not in d3_text or "reconciled with UI v7" not in d3_text:
+        fail("baseline D3 sources omit the Layer 3 header or footer UI version")
 
 
 def check_workflow_groups(index: str, groups: dict[str, set[str]]) -> None:
